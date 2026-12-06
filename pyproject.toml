@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "epm-co2-gas-price-drivers"
-version = "0.1.0"
+version = "0.2.0"
 description = "Attribution of DE-LU day-ahead prices to gas, coal, carbon and residual load (European Power Market Lab step 3)"
 requires-python = ">=3.10"
 license = { text = "MIT" }

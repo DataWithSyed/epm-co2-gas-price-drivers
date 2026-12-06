@@ -4,6 +4,7 @@ from __future__ import annotations
 import pandas as pd
 
 from drivers.carbon import m0_carbon_adjusted
+from drivers.dehst import AsOfRule, eua_asof_daily
 from drivers.paths import PROCESSED, REFERENCE
 
 TRAIN_START = pd.Timestamp("2025-01-01", tz="Europe/Berlin")
@@ -59,7 +60,45 @@ def _eua_monthly_2026() -> pd.DataFrame:
     ]
 
 
-def build_panel() -> pd.DataFrame:
+def load_auctions() -> pd.DataFrame:
+    """Official DEHSt German EUA auction results (one row per auction)."""
+    a = pd.read_csv(REFERENCE / "eua_dehst_auctions.csv", parse_dates=["auction_date"])
+    return a.sort_values("auction_date").reset_index(drop=True)
+
+
+def load_official_monthly() -> pd.DataFrame:
+    m = pd.read_csv(REFERENCE / "eua_dehst_monthly.csv")
+    m["month"] = pd.PeriodIndex(m["month"].astype(str), freq="M")
+    return m
+
+
+def add_auction_eua(df: pd.DataFrame, rule: AsOfRule = AsOfRule()) -> pd.DataFrame:
+    """v0.2: per-auction EUA columns.
+
+    * ``eua_auction_asof_eur_t``: latest German auction clearing price known at
+      the D-1 day-ahead gate (ex-ante, step series, ~weekly updates).
+    * ``eua_monthly_official_eur_t``: DEHSt reported monthly average (ex-post:
+      it includes auctions after the delivery day within the month).
+    * ``m0_eua_auction_adjusted``: M0 shifted by (EF/eta) x (as-of auction EUA
+      - step-2 proxy), in 2025 as well as 2026.
+    """
+    out = df.copy()
+    dates = pd.to_datetime(out["date"].astype(str))
+    asof = eua_asof_daily(load_auctions(), dates.unique(), rule)
+    out["eua_auction_asof_eur_t"] = dates.map(asof["eua_auction_asof_eur_t"]).to_numpy()
+    out["eua_auction_source_date"] = dates.map(asof["source_auction_date"]).to_numpy()
+    mon = load_official_monthly()[["month", "reported_price_eur_t"]].rename(
+        columns={"reported_price_eur_t": "eua_monthly_official_eur_t"}
+    )
+    out = out.merge(mon, on="month", how="left", validate="many_to_one")
+    out["eua_gap_auction"] = out["eua_auction_asof_eur_t"] - out["eua_step2_eur_t"]
+    out["m0_eua_auction_adjusted"] = m0_carbon_adjusted(
+        out["M0_stack"], out["marginal"], out["eua_step2_eur_t"], out["eua_auction_asof_eur_t"]
+    )
+    return out
+
+
+def build_panel(auction_eua: bool = True) -> pd.DataFrame:
     df = _load_base()
     df["month"] = df["timestamp"].dt.tz_localize(None).dt.to_period("M")
     df["date"] = df["timestamp"].dt.tz_convert("Europe/Berlin").dt.date
@@ -106,6 +145,8 @@ def build_panel() -> pd.DataFrame:
     df.loc[in_train, "split"] = "train"
     df.loc[in_test, "split"] = "test"
     df["is_h2_2026"] = (df["timestamp"] >= H2_START) & (df["timestamp"] < TEST_END)
+    if auction_eua:
+        df = add_auction_eua(df)
     return df
 
 
@@ -132,6 +173,8 @@ def daily_panel(hourly: pd.DataFrame | None = None) -> pd.DataFrame:
         "m0_adj_error",
         "evening",
     ]
+    num_cols += [c for c in ("eua_auction_asof_eur_t", "eua_monthly_official_eur_t", "eua_gap_auction",
+                             "m0_eua_auction_adjusted") if c in hourly.columns]
     g = hourly.groupby("date", sort=True)
     out = g[num_cols].mean()
     out["n_hours"] = g.size()

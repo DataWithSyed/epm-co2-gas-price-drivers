@@ -4,6 +4,25 @@
 
 ![Daily-mean DE-LU day-ahead price versus the stack and statistical drivers](figures/01_daily_price_drivers.png)
 
+## v0.2.0 update: every official EUA auction (2026-12-06)
+
+v0.1's 2025 carbon input was a flat annual VWAP, so it could not identify any carbon effect in the training year. v0.2.0 parses **all 96 German EUA auctions** (2024-10-04 → 2026-10-30) from the official DEHSt reports, checks every row (revenue = volume × price; 25 monthly averages reconcile within 0.005 €/t; recomputed 2025 VWAP 73.860 vs official 73.86) and builds an **ex-ante as-of series** (last auction on or before D−1). Full write-up: [`docs/auction_eua.md`](docs/auction_eua.md).
+
+| | v0.1 (annual / quarterly EUA) | v0.2 (as-of auction EUA) |
+|---|---:|---:|
+| 2025 EUA range used | 73.86 flat | 61.01 – 83.65 €/t |
+| 2025 EUA share of daily R² (Shapley-Owen) | 0.000 | **0.045** |
+| 2025-trained EUA coefficient (€/MWh per €/t) | not identified | **0.44** (95 % HAC CI 0.12–0.75; CCGT 0.38 … coal 0.85 t/MWh) |
+| Daily OLS drivers, test MAE 2026-01..10 | 17.60 | **16.75** (DM p = 0.002) |
+| Hourly OLS drivers, test MAE | 23.94 | 23.85 (not significant, p = 0.35) |
+| M0 + carbon update, test MAE | 25.98 | 25.93 (vs v0.1 p = 0.79) |
+| Share of Jun–Oct 2026 M0 bias closed | 7.3 % | **8.4 %** |
+| October 2026 EUA | 82.52 (Q3 carry) | 86.47 (official October report) |
+
+Carbon is now identified and helps daily accuracy, but a first-order carbon update still closes under a tenth of the H2-2026 underpricing, so the v0.1 conclusion below stands. The v0.1 tables are reproduced unchanged by `run_attribution.py`.
+
+![Per-auction EUA versus the v0.1 inputs, and monthly M0 bias with each carbon update](figures/04_auction_eua.png)
+
 ## Problem
 
 How much of the German day-ahead price do fuels, carbon and residual load explain, once the step-2 merit-order stack is on the table? The uncalibrated stack (M0) tracked 2025 well and then **underpriced June–October 2026** (step-2 monthly bias about −29 to −43 €/MWh). This repo tests whether a licence-clean EUA update, a statistical driver model, or a gradient-boosting model can account for that gap — and records what did **not** help.
@@ -74,13 +93,15 @@ Realised prices rose while residual load and stack utilisation *fell*, and the i
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python scripts/run_attribution.py    # ships its own panel; no network required
+python scripts/run_attribution.py    # v0.1 results; ships its own panel; no network required
+python scripts/run_auction_eua.py    # v0.2 per-auction EUA analysis (uses the shipped auction CSV)
+python scripts/fetch_dehst_auctions.py  # optional: re-download + re-parse the DEHSt reports (needs network + pdftotext)
 pytest -q
 ```
 
 ## Tests
 
-`pytest -q`: **11 passed**. They cover the train/test split and the absence of lookahead, official DEHSt VWAPs in the reference tables, zero carbon intensity on surplus and must-run hours, the sign and magnitude of the CCGT EUA adjustment, Shapley values summing to R², and an OLS fit that cannot see test-set y.
+`pytest -q`: **17 passed**. v0.2 adds tests for the DEHSt parser (both euro formats, secondary-market rows skipped, revenue mismatch rejected), internal consistency of the 96 shipped auctions against the official monthly and annual aggregates, no same-day lookahead in the as-of EUA, HAC OLS and the DM sign. The v0.1 tests cover the train/test split and the absence of lookahead, official DEHSt VWAPs in the reference tables, zero carbon intensity on surplus and must-run hours, the sign and magnitude of the CCGT EUA adjustment, Shapley values summing to R², and an OLS fit that cannot see test-set y.
 
 ## Assumptions and limitations
 

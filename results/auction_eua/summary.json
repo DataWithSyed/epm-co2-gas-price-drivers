@@ -1,0 +1,617 @@
+{
+  "data": {
+    "n_auctions": 96,
+    "first_auction": "2024-10-04",
+    "last_auction": "2026-10-30",
+    "n_2025": 45,
+    "n_2026_jan_oct": 40,
+    "price_2025_min_max": [
+      61.01,
+      83.65
+    ],
+    "price_2026_min_max": [
+      66.69,
+      91.34
+    ],
+    "vwap_2025_recomputed": 73.86035481303611,
+    "vwap_2026_jan_oct_recomputed": 79.85921141537233,
+    "max_abs_monthly_reconciliation_diff": 0.005000000000009663,
+    "oct_2026_official_monthly": 86.47,
+    "oct_2026_v01_carried_proxy": 82.52,
+    "asof_daily_std_2025": 5.717789530821474,
+    "asof_daily_std_2026": 6.168839005028985,
+    "asof_rule": "latest auction with auction_date <= delivery date - 1 day (EEX ~11:00 CET, SDAC gate 12:00 CET D-1)"
+  },
+  "shapley_owen_r2_daily": {
+    "quarterly_v01": {
+      "train_2025": {
+        "r2": 0.8505947514508304,
+        "shapley": {
+          "gas_eur_mwh_th": 0.03936757215996203,
+          "coal_eur_mwh_th": 0.044126993489915806,
+          "eua_quarterly_eur_t": -2.7755575615628914e-17,
+          "residual_load_mw": 0.7671001858009526
+        },
+        "shapley_sum": 0.8505947514508304,
+        "n": 365,
+        "features": [
+          "gas_eur_mwh_th",
+          "coal_eur_mwh_th",
+          "eua_quarterly_eur_t",
+          "residual_load_mw"
+        ]
+      },
+      "test_2026_insample": {
+        "r2": 0.80585692246849,
+        "shapley": {
+          "gas_eur_mwh_th": 0.11083634367347849,
+          "coal_eur_mwh_th": 0.09687694964722805,
+          "eua_quarterly_eur_t": 0.08211771881806544,
+          "residual_load_mw": 0.516025910329718
+        },
+        "shapley_sum": 0.80585692246849,
+        "n": 304,
+        "features": [
+          "gas_eur_mwh_th",
+          "coal_eur_mwh_th",
+          "eua_quarterly_eur_t",
+          "residual_load_mw"
+        ]
+      },
+      "full_insample": {
+        "r2": 0.8144967798260265,
+        "shapley": {
+          "gas_eur_mwh_th": 0.15740366491520327,
+          "coal_eur_mwh_th": 0.028023042217821197,
+          "eua_quarterly_eur_t": 0.12397325758051637,
+          "residual_load_mw": 0.5050968151124857
+        },
+        "shapley_sum": 0.8144967798260265,
+        "n": 669,
+        "features": [
+          "gas_eur_mwh_th",
+          "coal_eur_mwh_th",
+          "eua_quarterly_eur_t",
+          "residual_load_mw"
+        ]
+      }
+    },
+    "auction_asof": {
+      "train_2025": {
+        "r2": 0.8555487028663677,
+        "shapley": {
+          "gas_eur_mwh_th": 0.04304755755124942,
+          "coal_eur_mwh_th": 0.04826863468206556,
+          "eua_auction_asof_eur_t": 0.044509964782787875,
+          "residual_load_mw": 0.719722545850265
+        },
+        "shapley_sum": 0.8555487028663679,
+        "n": 365,
+        "features": [
+          "gas_eur_mwh_th",
+          "coal_eur_mwh_th",
+          "eua_auction_asof_eur_t",
+          "residual_load_mw"
+        ]
+      },
+      "test_2026_insample": {
+        "r2": 0.7978494250085507,
+        "shapley": {
+          "gas_eur_mwh_th": 0.13238740669906926,
+          "coal_eur_mwh_th": 0.11919182856863313,
+          "eua_auction_asof_eur_t": 0.07944681071572553,
+          "residual_load_mw": 0.4668233790251228
+        },
+        "shapley_sum": 0.7978494250085507,
+        "n": 304,
+        "features": [
+          "gas_eur_mwh_th",
+          "coal_eur_mwh_th",
+          "eua_auction_asof_eur_t",
+          "residual_load_mw"
+        ]
+      },
+      "full_insample": {
+        "r2": 0.8105861013283627,
+        "shapley": {
+          "gas_eur_mwh_th": 0.22931387182842797,
+          "coal_eur_mwh_th": 0.03789508687231278,
+          "eua_auction_asof_eur_t": 0.10085765133917725,
+          "residual_load_mw": 0.4425194912884447
+        },
+        "shapley_sum": 0.8105861013283627,
+        "n": 669,
+        "features": [
+          "gas_eur_mwh_th",
+          "coal_eur_mwh_th",
+          "eua_auction_asof_eur_t",
+          "residual_load_mw"
+        ]
+      }
+    },
+    "monthly_official_expost": {
+      "train_2025": {
+        "r2": 0.8540884896675455,
+        "shapley": {
+          "gas_eur_mwh_th": 0.04314697623435786,
+          "coal_eur_mwh_th": 0.04657528273092438,
+          "eua_monthly_official_eur_t": 0.031768195934612914,
+          "residual_load_mw": 0.7325980347676503
+        },
+        "shapley_sum": 0.8540884896675455,
+        "n": 365,
+        "features": [
+          "gas_eur_mwh_th",
+          "coal_eur_mwh_th",
+          "eua_monthly_official_eur_t",
+          "residual_load_mw"
+        ]
+      },
+      "test_2026_insample": {
+        "r2": 0.799537700602079,
+        "shapley": {
+          "gas_eur_mwh_th": 0.12927241934112269,
+          "coal_eur_mwh_th": 0.11536226250102763,
+          "eua_monthly_official_eur_t": 0.07434250479400875,
+          "residual_load_mw": 0.4805605139659199
+        },
+        "shapley_sum": 0.799537700602079,
+        "n": 304,
+        "features": [
+          "gas_eur_mwh_th",
+          "coal_eur_mwh_th",
+          "eua_monthly_official_eur_t",
+          "residual_load_mw"
+        ]
+      },
+      "full_insample": {
+        "r2": 0.8106730273201773,
+        "shapley": {
+          "gas_eur_mwh_th": 0.2280086503221959,
+          "coal_eur_mwh_th": 0.03607289312413173,
+          "eua_monthly_official_eur_t": 0.09220068397227209,
+          "residual_load_mw": 0.45439079990157755
+        },
+        "shapley_sum": 0.8106730273201772,
+        "n": 669,
+        "features": [
+          "gas_eur_mwh_th",
+          "coal_eur_mwh_th",
+          "eua_monthly_official_eur_t",
+          "residual_load_mw"
+        ]
+      }
+    }
+  },
+  "oos_ols": {
+    "daily_quarterly_v01": {
+      "features": [
+        "gas_eur_mwh_th",
+        "coal_eur_mwh_th",
+        "eua_quarterly_eur_t",
+        "residual_load_mw"
+      ],
+      "coefficients": {
+        "intercept": 50.01211092834338,
+        "gas_eur_mwh_th": 1.7109072253014135,
+        "coal_eur_mwh_th": -8.64196401209082,
+        "eua_quarterly_eur_t": 7.876808328479833e-30,
+        "residual_load_mw": 0.00269921959091648
+      },
+      "train": {
+        "n": 365,
+        "mae": 9.21196887439602,
+        "rmse": 12.780120871222874,
+        "bias": 3.519619907545921e-13,
+        "corr": 0.922276938587771,
+        "r2": 0.8505947514508304
+      },
+      "test": {
+        "n": 304,
+        "mae": 17.60367343795672,
+        "rmse": 23.861639474956846,
+        "bias": -3.4820720993949275,
+        "corr": 0.8611136110726282,
+        "r2": 0.7240319388909093
+      },
+      "n_train": 365,
+      "n_test": 304
+    },
+    "hourly_quarterly_v01": {
+      "features": [
+        "gas_eur_mwh_th",
+        "coal_eur_mwh_th",
+        "eua_quarterly_eur_t",
+        "residual_load_mw"
+      ],
+      "coefficients": {
+        "intercept": 68.53326572487197,
+        "gas_eur_mwh_th": 2.0621825027504737,
+        "coal_eur_mwh_th": -12.306754283278735,
+        "eua_quarterly_eur_t": 0.0,
+        "residual_load_mw": 0.0031287942739771607
+      },
+      "train": {
+        "n": 8760,
+        "mae": 17.08567455647327,
+        "rmse": 24.978648798606596,
+        "bias": 1.7909570326008004e-14,
+        "corr": 0.8775692777466556,
+        "r2": 0.7701278372447861
+      },
+      "test": {
+        "n": 7296,
+        "mae": 23.94099122798174,
+        "rmse": 36.061158443787285,
+        "bias": 1.8555790281463742,
+        "corr": 0.8608192946061068,
+        "r2": 0.7348036765074595
+      },
+      "n_train": 8760,
+      "n_test": 7296
+    },
+    "daily_auction_asof": {
+      "features": [
+        "gas_eur_mwh_th",
+        "coal_eur_mwh_th",
+        "eua_auction_asof_eur_t",
+        "residual_load_mw"
+      ],
+      "coefficients": {
+        "intercept": 8.882023726906127,
+        "gas_eur_mwh_th": 1.663362548961292,
+        "coal_eur_mwh_th": -7.579601085363124,
+        "eua_auction_asof_eur_t": 0.4379314781680512,
+        "residual_load_mw": 0.002627847660674298
+      },
+      "train": {
+        "n": 365,
+        "mae": 9.046132520871367,
+        "rmse": 12.566454327430312,
+        "bias": 1.1057212983883203e-14,
+        "corr": 0.9249587573867111,
+        "r2": 0.8555487028663677
+      },
+      "test": {
+        "n": 304,
+        "mae": 16.75363559678048,
+        "rmse": 23.149623187688945,
+        "bias": -1.968117033208513,
+        "corr": 0.8682089606666552,
+        "r2": 0.7402556463664873
+      },
+      "n_train": 365,
+      "n_test": 304
+    },
+    "hourly_auction_asof": {
+      "features": [
+        "gas_eur_mwh_th",
+        "coal_eur_mwh_th",
+        "eua_auction_asof_eur_t",
+        "residual_load_mw"
+      ],
+      "coefficients": {
+        "intercept": 54.15188709703543,
+        "gas_eur_mwh_th": 2.0545213650459595,
+        "coal_eur_mwh_th": -12.021922640287487,
+        "eua_auction_asof_eur_t": 0.15847973661904569,
+        "residual_load_mw": 0.0031146596575116524
+      },
+      "train": {
+        "n": 8760,
+        "mae": 17.06343500821636,
+        "rmse": 24.96378371702002,
+        "bias": -1.6092657394384004e-15,
+        "corr": 0.8777251021686169,
+        "r2": 0.7704013549769089
+      },
+      "test": {
+        "n": 7296,
+        "mae": 23.85406746459995,
+        "rmse": 36.0166821813349,
+        "bias": 2.5483799177529436,
+        "corr": 0.8615492350330477,
+        "r2": 0.7354574362927955
+      },
+      "n_train": 8760,
+      "n_test": 7296
+    },
+    "daily_monthly_official_expost": {
+      "features": [
+        "gas_eur_mwh_th",
+        "coal_eur_mwh_th",
+        "eua_monthly_official_eur_t",
+        "residual_load_mw"
+      ],
+      "coefficients": {
+        "intercept": 21.732395871229187,
+        "gas_eur_mwh_th": 1.8699203603397563,
+        "coal_eur_mwh_th": -9.092983027716675,
+        "eua_monthly_official_eur_t": 0.3981182204905653,
+        "residual_load_mw": 0.002649850028813151
+      },
+      "train": {
+        "n": 365,
+        "mae": 9.114464668546917,
+        "rmse": 12.62980980741164,
+        "bias": 1.1212948378022403e-14,
+        "corr": 0.9241690806706022,
+        "r2": 0.8540884896675455
+      },
+      "test": {
+        "n": 304,
+        "mae": 16.4419077797511,
+        "rmse": 22.93301052628832,
+        "bias": 1.5912797318210443,
+        "corr": 0.8670265940765678,
+        "r2": 0.745093797082893
+      },
+      "n_train": 365,
+      "n_test": 304
+    },
+    "hourly_monthly_official_expost": {
+      "features": [
+        "gas_eur_mwh_th",
+        "coal_eur_mwh_th",
+        "eua_monthly_official_eur_t",
+        "residual_load_mw"
+      ],
+      "coefficients": {
+        "intercept": 58.18741811687147,
+        "gas_eur_mwh_th": 2.1293119030425363,
+        "coal_eur_mwh_th": -12.549681188129915,
+        "eua_monthly_official_eur_t": 0.150771587319203,
+        "residual_load_mw": 0.0031185659827150892
+      },
+      "train": {
+        "n": 8760,
+        "mae": 17.07359203977499,
+        "rmse": 24.967332872475243,
+        "bias": 1.1316771974115203e-14,
+        "corr": 0.8776879088024704,
+        "r2": 0.7703360652580541
+      },
+      "test": {
+        "n": 7296,
+        "mae": 23.901726719797125,
+        "rmse": 36.12643830766217,
+        "bias": 3.8821842869191463,
+        "corr": 0.8611160084655264,
+        "r2": 0.7338426619317926
+      },
+      "n_train": 8760,
+      "n_test": 7296
+    },
+    "daily_no_eua": {
+      "features": [
+        "gas_eur_mwh_th",
+        "coal_eur_mwh_th",
+        "residual_load_mw"
+      ],
+      "coefficients": {
+        "intercept": 50.012110928343404,
+        "gas_eur_mwh_th": 1.7109072253014124,
+        "coal_eur_mwh_th": -8.641964012090815,
+        "residual_load_mw": 0.002699219590916478
+      },
+      "train": {
+        "n": 365,
+        "mae": 9.21196887439602,
+        "rmse": 12.780120871222874,
+        "bias": 3.469784581421377e-13,
+        "corr": 0.9222769385877707,
+        "r2": 0.8505947514508304
+      },
+      "test": {
+        "n": 304,
+        "mae": 17.60367343795672,
+        "rmse": 23.861639474956853,
+        "bias": -3.4820720993949497,
+        "corr": 0.8611136110726285,
+        "r2": 0.7240319388909091
+      },
+      "n_train": 365,
+      "n_test": 304
+    }
+  },
+  "diebold_mariano": {
+    "daily_auction_vs_quarterly": {
+      "mean_loss_diff": -0.8500378411762392,
+      "dm_stat": -3.107097302407971,
+      "p_value": 0.0018893420044040488,
+      "n": 304,
+      "nw_lag": 7
+    },
+    "daily_auction_vs_no_eua": {
+      "mean_loss_diff": -0.850037841176244,
+      "dm_stat": -3.107097302407984,
+      "p_value": 0.0018893420044039377,
+      "n": 304,
+      "nw_lag": 7
+    },
+    "hourly_auction_vs_quarterly_daily_mae": {
+      "mean_loss_diff": -0.08730515856920765,
+      "dm_stat": -0.9351617534681134,
+      "p_value": 0.34970494565149113,
+      "n": 304,
+      "nw_lag": 7
+    },
+    "m0_auction_adj_vs_m0": {
+      "mean_loss_diff": -1.130943163212268,
+      "dm_stat": -3.8219341469371106,
+      "p_value": 0.00013240905306699524,
+      "n": 304,
+      "nw_lag": 7
+    },
+    "m0_auction_adj_vs_m0_quarterly_adj": {
+      "mean_loss_diff": -0.050219447815568585,
+      "dm_stat": -0.2691957115258666,
+      "p_value": 0.7877790802161392,
+      "n": 304,
+      "nw_lag": 7
+    }
+  },
+  "eua_coefficient_identification": {
+    "train_2025": {
+      "n": 365,
+      "coef": {
+        "intercept": 8.882023726777032,
+        "gas_eur_mwh_th": 1.663362548957311,
+        "coal_eur_mwh_th": -7.579601085336946,
+        "eua_auction_asof_eur_t": 0.43793147816729644,
+        "residual_load_mw": 0.002627847660675223
+      },
+      "se_nw7": {
+        "intercept": 32.428420547148285,
+        "gas_eur_mwh_th": 0.5447143946421449,
+        "coal_eur_mwh_th": 3.676002116702069,
+        "eua_auction_asof_eur_t": 0.16081790465053053,
+        "residual_load_mw": 0.00011310004996248845
+      },
+      "eua_ci95": [
+        0.12272838505225658,
+        0.7531345712823363
+      ]
+    },
+    "test_2026_insample": {
+      "n": 304,
+      "coef": {
+        "intercept": -548.3992135102365,
+        "gas_eur_mwh_th": 0.5674527061336099,
+        "coal_eur_mwh_th": 40.374868109158946,
+        "eua_auction_asof_eur_t": 0.9030350694210854,
+        "residual_load_mw": 0.003184272172914688
+      },
+      "se_nw7": {
+        "intercept": 98.34719126608654,
+        "gas_eur_mwh_th": 0.26111799945356,
+        "coal_eur_mwh_th": 9.056156724202063,
+        "eua_auction_asof_eur_t": 0.2715976379895697,
+        "residual_load_mw": 0.00027181520421692236
+      },
+      "eua_ci95": [
+        0.37070369896152877,
+        1.4353664398806418
+      ]
+    },
+    "full_insample": {
+      "n": 669,
+      "coef": {
+        "intercept": -27.788406255797828,
+        "gas_eur_mwh_th": 1.771633562001391,
+        "coal_eur_mwh_th": -6.579061483347702,
+        "eua_auction_asof_eur_t": 0.6753461119000473,
+        "residual_load_mw": 0.0027261289371721177
+      },
+      "se_nw7": {
+        "intercept": 24.286927340110676,
+        "gas_eur_mwh_th": 0.1214645446472541,
+        "coal_eur_mwh_th": 1.4380328566714278,
+        "eua_auction_asof_eur_t": 0.21040136762578346,
+        "residual_load_mw": 0.00014065480201665262
+      },
+      "eua_ci95": [
+        0.2629594313535118,
+        1.087732792446583
+      ]
+    },
+    "physical_intensity_t_per_mwh_e": {
+      "lignite": 0.9827027027027027,
+      "hard_coal": 0.8513999999999999,
+      "gas_ccgt": 0.3810566037735849,
+      "gas_peaker": 0.561,
+      "oil": 0.8083636363636363
+    }
+  },
+  "m0_carbon_adjustment": {
+    "train_2025": {
+      "n": 8760,
+      "da_mean": 89.32172203196347,
+      "m0": {
+        "n": 8760,
+        "mae": 17.65282100456621,
+        "rmse": 28.654524767194967,
+        "bias": 4.5542636986301375,
+        "corr": 0.8397952412353097,
+        "r2": 0.6974933553731192
+      },
+      "m0_quarterly_adj": {
+        "n": 8760,
+        "mae": 17.65282100456621,
+        "rmse": 28.654524767194967,
+        "bias": 4.5542636986301375,
+        "corr": 0.8397952412353097,
+        "r2": 0.6974933553731192
+      },
+      "m0_auction_adj": {
+        "n": 8760,
+        "mae": 17.75718159484116,
+        "rmse": 28.50479414680553,
+        "bias": 4.456122582473489,
+        "corr": 0.8414247393484982,
+        "r2": 0.70064651652715
+      },
+      "mean_shift_auction_eur_mwh": -0.09814111615664863
+    },
+    "test_2026": {
+      "n": 7296,
+      "da_mean": 114.00258470394736,
+      "m0": {
+        "n": 7296,
+        "mae": 27.056989035087717,
+        "rmse": 42.46700366354171,
+        "bias": -18.95924150219298,
+        "corr": 0.8399725237017734,
+        "r2": 0.6322172209216106
+      },
+      "m0_quarterly_adj": {
+        "n": 7296,
+        "mae": 25.976269358837527,
+        "rmse": 41.330607372291084,
+        "bias": -17.667316099063452,
+        "corr": 0.8457540637926066,
+        "r2": 0.6516372374933657
+      },
+      "m0_auction_adj": {
+        "n": 7296,
+        "mae": 25.926342512573903,
+        "rmse": 41.06892639417683,
+        "bias": -17.49387118858285,
+        "corr": 0.8476120411038792,
+        "r2": 0.6560345270024195
+      },
+      "mean_shift_auction_eur_mwh": 1.4653703136101297
+    },
+    "h2_2026_jun_oct": {
+      "n": 3673,
+      "da_mean": 131.2517642254288,
+      "m0": {
+        "n": 3673,
+        "mae": 37.91650639803975,
+        "rmse": 52.30464779385381,
+        "bias": -35.25371086305472,
+        "corr": 0.868104938426096,
+        "r2": 0.5482589799203033
+      },
+      "m0_quarterly_adj": {
+        "n": 3673,
+        "mae": 35.78343395709618,
+        "rmse": 50.46872169411653,
+        "bias": -32.68326945570319,
+        "corr": 0.8696485199400101,
+        "r2": 0.5794151994613104
+      },
+      "m0_auction_adj": {
+        "n": 3673,
+        "mae": 35.56532885947392,
+        "rmse": 50.13933244327877,
+        "bias": -32.3083539780855,
+        "corr": 0.8705612298103571,
+        "r2": 0.5848872630566038
+      },
+      "mean_shift_auction_eur_mwh": 2.9453568849692258,
+      "m0_quarterly_adj_bias_closed_share": 0.0729126479007153,
+      "m0_auction_adj_bias_closed_share": 0.08354742842280201
+    }
+  }
+}

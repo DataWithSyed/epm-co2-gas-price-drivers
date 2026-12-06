@@ -12,3 +12,12 @@
 | A-C8 | H2 window | June–October 2026, matching the step-2 underpricing months |
 
 Pink Sheet conversions to €/MWh_th are inherited from step 2 and are not re-estimated here.
+
+## v0.2.0 additions
+
+| ID | Item | Treatment |
+| --- | --- | --- |
+| A-C9 | Information set for the as-of auction EUA | Latest German auction with `auction_date <= delivery date − 1 day`. **ASSUMED** from the schedule: EEX auctions clear ~11:00 CET, SDAC gate 12:00 CET D−1 |
+| A-C10 | Mid-December → early January | No auctions; the last December price is carried (never back-filled) |
+| A-C11 | DEHSt monthly average | Used only as an **ex-post** reference model, because it includes auctions after the delivery day |
+| A-C12 | HAC bandwidth | Newey-West Bartlett lag 7 (one week of daily data) for coefficient SEs and DM tests (ASSUMED) |
